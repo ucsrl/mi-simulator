@@ -1,6 +1,9 @@
 package gui;
 
 import enviroment.Enviroment;
+import enviroment.EventListener;
+import enviroment.MachineEvent;
+
 import org.drjekyll.fontchooser.FontDialog;
 import parser.Parser;
 import scanner.Scanner;
@@ -25,7 +28,7 @@ import java.util.Locale;
 /**
  * Diese Klasse enthält die grafischen Elemente
  */
-public class Window extends javax.swing.JFrame {
+public class Window extends javax.swing.JFrame implements EventListener {
 
     /**
      * The Constant serialVersionUID.
@@ -970,4 +973,13 @@ public class Window extends javax.swing.JFrame {
         setSize(Math.min(CONSTANTS.WINDOW_WIDTH, x), Math.min(CONSTANTS.WINDOW_HEIGHT, y));
     }
 
+    @Override
+    public void machineEvent(MachineEvent event) {
+        if (event.kind == MachineEvent.Kind.ERROR) {
+            run.stopProgram();
+            JOptionPane.showMessageDialog(this, event.message, event.title != null ? event.title : "Error", JOptionPane.ERROR_MESSAGE);
+        } else {
+            setErrorText(event.message);
+        }
+    }
 }

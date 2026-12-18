@@ -82,11 +82,9 @@ public class Memory {
      */
     public MyByte[] getContent(int begin, int length) {
         if (begin < 0 || begin + length > CONSTANTS.MEMORY_LENGTH) {
-            Enviroment.frame.getRun().stopProgram();
-            JOptionPane.showMessageDialog(Enviroment.frame,
+            Enviroment.sendMachineEvent(MachineEvent.Kind.ERROR,
                     CONSTANTS.ERROR_MEMORY_TEXT + begin,
-                    " CONSTANTS.ERROR_MEMORY_TITLE",
-                    JOptionPane.ERROR_MESSAGE);
+                    " CONSTANTS.ERROR_MEMORY_TITLE");
 
             return NumberConversion.intToByte(0, length);
         }
@@ -106,11 +104,9 @@ public class Memory {
      */
     public int getContentAsInt(int begin, int length) {
         if (begin < 0 || begin + length > 1048576) {
-            Enviroment.frame.getRun().stopProgram();
-            JOptionPane.showMessageDialog(Enviroment.frame,
+            Enviroment.sendMachineEvent(MachineEvent.Kind.ERROR,
                     CONSTANTS.ERROR_MEMORY_TEXT + begin,
-                    " CONSTANTS.ERROR_MEMORY_TITLE",
-                    JOptionPane.ERROR_MESSAGE);
+                    " CONSTANTS.ERROR_MEMORY_TITLE");
 
             return 0;
         }
@@ -130,11 +126,9 @@ public class Memory {
      */
     public long getContentAsLong(int begin, int length) {
         if (begin < 0 || begin + length > 1048576) {
-            Enviroment.frame.getRun().stopProgram();
-            JOptionPane.showMessageDialog(Enviroment.frame,
+            Enviroment.sendMachineEvent(MachineEvent.Kind.ERROR,
                     CONSTANTS.ERROR_MEMORY_TEXT + begin,
-                    " CONSTANTS.ERROR_MEMORY_TITLE",
-                    JOptionPane.ERROR_MESSAGE);
+                    " CONSTANTS.ERROR_MEMORY_TITLE");
             return 0;
         }
         MyByte[] ret = new MyByte[length];
@@ -217,11 +211,9 @@ public class Memory {
     public void setContent(int begin, MyByte[] content) {
 
         if (begin < 0 || begin + content.length > CONSTANTS.MEMORY_LENGTH) {
-            Enviroment.frame.getRun().stopProgram();
-            JOptionPane.showMessageDialog(Enviroment.frame,
+            Enviroment.sendMachineEvent(MachineEvent.Kind.ERROR,
                     CONSTANTS.ERROR_MEMORY_TEXT + begin,
-                    " CONSTANTS.ERROR_MEMORY_TITLE",
-                    JOptionPane.ERROR_MESSAGE);
+                    " CONSTANTS.ERROR_MEMORY_TITLE");
             return;
         }
 

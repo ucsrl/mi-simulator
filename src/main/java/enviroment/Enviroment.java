@@ -47,6 +47,8 @@ public class Enviroment {
      */
     public static Window frame;
 
+    public static EventListener eventListener;
+
     /**
      * Beginn des kellerspeichers
      */
@@ -153,6 +155,14 @@ public class Enviroment {
         next = null;
     }
 
+    public static void sendMachineEvent(MachineEvent.Kind kind, String message, String title) {
+        eventListener.machineEvent(new MachineEvent(kind, message, title));
+    }
+
+    public static void sendMachineEvent(MachineEvent.Kind kind, String message) {
+        eventListener.machineEvent(new MachineEvent(kind, message, null));
+    }
+
     /**
      * Liest den naechsten Befehl im Speicher
      *
@@ -166,13 +176,12 @@ public class Enviroment {
         MyByte[] bef2 = nex2 != null ? nex2.getOpCode() : new MyByte[]{};
 
         if (bef1.length != bef2.length) {
-            Enviroment.frame.setErrorText(CONSTANTS.ERROR_MANIPULATION_MEMORY);
+            sendMachineEvent(MachineEvent.Kind.WARNING, CONSTANTS.ERROR_MANIPULATION_MEMORY);
 
         } else {
             for (int i = 0; i < bef1.length; i++) {
                 if (bef1[i].getContent() != bef2[i].getContent()) {
-                    Enviroment.frame.setErrorText(
-                            CONSTANTS.ERROR_MANIPULATION_MEMORY);
+                    sendMachineEvent(MachineEvent.Kind.WARNING, CONSTANTS.ERROR_MANIPULATION_MEMORY);
                 }
             }
 
@@ -200,6 +209,7 @@ public class Enviroment {
      */
     public static void setJFrame(Window window) {
         frame = window;
+        eventListener = window;
     }
 
     /**
